@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório FotoArena — Torneio Areia de Ouro Beach Tennis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#141618;color:#d4d8e0;font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5;padding:30px 20px;}
+.report{max-width:800px;margin:0 auto;}
+.report-header{background:#1c1e22;border:1px solid rgba(200,242,48,.18);border-radius:16px;padding:28px;margin-bottom:20px;}
+.report-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;}
+.report-logo{display:flex;align-items:center;gap:10px;}
+.logo-dot{width:32px;height:32px;background:#c8f230;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:800;font-size:10px;color:#101214;}
+.logo-name{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;color:#c8f230;}
+.report-badge{padding:6px 12px;background:#262830;border:1px solid rgba(255,255,255,.08);border-radius:6px;font-size:10px;color:#8a8e96;}
+.report-event{font-size:11px;color:#c8f230;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.report-title{font-family:'Inter',sans-serif;font-size:28px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px;}
+.report-subtitle{font-size:13px;color:#8a8e96;margin-bottom:20px;}
+.report-sponsor{background:rgba(200,242,48,.08);border:1px solid rgba(200,242,48,.18);border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;}
+.sponsor-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8a8e96;margin-bottom:3px;}
+.sponsor-name{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;color:#c8f230;}
+.report-id{font-size:11px;color:#8a8e96;}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.metric-card{background:#1c1e22;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px;text-align:center;}
+.metric-value{font-family:'Inter',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:2px;}
+.metric-label{font-size:11px;color:#8a8e96;}
+.section{background:#1c1e22;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:24px;margin-bottom:20px;}
+.section-title-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#c8f230;margin-bottom:6px;}
+.section-title{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;}
+.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.highlight-card{background:#262830;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px;}
+.highlight-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8a8e96;margin-bottom:6px;}
+.highlight-value{font-family:'Inter',sans-serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:6px;}
+.alcance-hero{font-size:52px;}
+.highlight-desc{font-size:11px;color:#8a8e96;line-height:1.4;margin-bottom:10px;}
+.highlight-badge{display:inline-block;padding:4px 10px;background:rgba(200,242,48,.08);border:1px solid rgba(200,242,48,.18);border-radius:20px;font-size:10px;color:#c8f230;font-weight:600;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.stat-box{background:#262830;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px;text-align:center;}
+.stat-value{font-family:'Inter',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:2px;}
+.stat-label{font-size:10px;color:#8a8e96;}
+.chart-section{display:flex;gap:30px;align-items:center;}
+.pie-container{position:relative;width:200px;height:200px;flex-shrink:0;}
+.pie-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.pie-center-val{font-family:'Inter',sans-serif;font-size:24px;font-weight:700;color:#fff;}
+.pie-center-val2{font-family:'Inter',sans-serif;font-size:18px;font-weight:600;color:#3a7ca5;}
+.chart-legend{flex:1;}
+.legend-item{display:flex;gap:12px;margin-bottom:14px;}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.legend-dot.lime{background:#c8f230;}
+.legend-dot.gray{background:#3a7ca5;}
+.legend-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;}
+.legend-desc{font-size:11px;color:#8a8e96;line-height:1.4;}
+.progress-section{background:#262830;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px;margin-top:20px;}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-title{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;}
+.progress-title .dot{width:6px;height:6px;background:#c8f230;border-radius:50%;}
+.progress-value{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;color:#fff;}
+.progress-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-bottom:6px;}
+.progress-fill{height:100%;background:#c8f230;border-radius:3px;}
+.progress-footer{display:flex;justify-content:space-between;font-size:10px;color:#8a8e96;}
+.funnel-container{padding:16px 0;}
+.funnel{display:flex;gap:20px;align-items:flex-end;justify-content:center;height:180px;padding-top:30px;margin-bottom:16px;}
+.funnel-bar{display:flex;flex-direction:column;align-items:center;width:120px;}
+.funnel-value{font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;white-space:nowrap;}
+.funnel-fill{width:100%;border-radius:6px 6px 0 0;min-height:24px;}
+.funnel-fill.f1{background:linear-gradient(180deg,#3a7ca5 0%,#2a6080 100%);}
+.funnel-fill.f2{background:linear-gradient(180deg,#5ea8a0 0%,#488880 100%);}
+.funnel-fill.f3{background:linear-gradient(180deg,#c8f230 0%,#a8d010 100%);}
+.funnel-label{font-size:11px;color:#8a8e96;margin-top:10px;text-align:center;}
+.funnel-rates{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.funnel-rate{background:#262830;border-radius:10px;padding:14px 16px;text-align:center;}
+.funnel-rate-val{font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:#fff;}
+.funnel-rate-label{font-size:10px;color:#8a8e96;margin-top:3px;}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.analysis-card{background:#262830;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px;}
+.analysis-icon{font-size:18px;margin-bottom:8px;}
+.analysis-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:4px;}
+.analysis-desc{font-size:10px;color:#8a8e96;line-height:1.4;}
+.value-box{background:rgba(200,242,48,.08);border:1px solid rgba(200,242,48,.18);border-radius:12px;padding:24px;}
+.value-title{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:3px;}
+.value-subtitle{font-size:12px;color:#8a8e96;margin-bottom:16px;}
+.value-item{display:flex;gap:12px;margin-bottom:12px;}
+.value-item:last-child{margin-bottom:0;}
+.value-check{width:20px;height:20px;background:#c8f230;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:#101214;font-weight:bold;}
+.value-text{font-size:12px;color:#d4d8e0;line-height:1.4;}
+.value-text strong{color:#fff;}
+.survey-question{background:#262830;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px;margin-bottom:16px;}
+.survey-question:last-child{margin-bottom:0;}
+.survey-q-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;}
+.survey-q-count{font-size:11px;color:#8a8e96;margin-bottom:14px;}
+.survey-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.survey-bar-row:last-child{margin-bottom:0;}
+.survey-bar-label{font-size:12px;color:#d4d8e0;width:160px;flex-shrink:0;text-align:right;}
+.survey-bar-track{flex:1;height:24px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;position:relative;}
+.survey-bar-fill{height:100%;border-radius:6px;min-width:2px;}
+.survey-bar-fill.warm1{background:linear-gradient(90deg,#c8f230,#b8e020);}
+.survey-bar-fill.warm2{background:linear-gradient(90deg,#3a7ca5,#4a8cb5);}
+.survey-bar-fill.warm3{background:linear-gradient(90deg,#5ea8a0,#6eb8b0);}
+.survey-bar-fill.warm4{background:linear-gradient(90deg,#4a6fa5,#5a80b5);}
+.survey-bar-fill.warm5{background:linear-gradient(90deg,#7ab0c0,#8ac0d0);}
+.survey-bar-pct{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:#fff;width:48px;text-align:right;flex-shrink:0;}
+.survey-bar-num{font-size:11px;color:#8a8e96;width:30px;flex-shrink:0;}
+.leads-table{width:100%;border-collapse:collapse;}
+.leads-table th{text-align:left;padding:10px 12px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#8a8e96;border-bottom:1px solid rgba(255,255,255,.08);}
+.leads-table td{padding:10px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04);}
+.badge-perfil{display:inline-block;padding:3px 8px;border-radius:20px;font-size:9px;font-weight:600;}
+.badge-atleta{background:rgba(200,242,48,.08);color:#c8f230;border:1px solid rgba(200,242,48,.18);}
+.badge-espectador{background:rgba(58,124,165,.15);color:#7ab8d0;border:1px solid rgba(58,124,165,.25);}
+.leads-footer{font-size:10px;color:#8a8e96;margin-top:10px;}
+.cta-section{background:#1c1e22;border:1px solid rgba(200,242,48,.18);border-radius:14px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.cta-text{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;color:#c8f230;}
+.cta-btn{padding:12px 24px;background:#c8f230;color:#101214;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;cursor:pointer;transition:background .2s;}
+.cta-btn:hover{background:#d4f740;}
+@media(max-width:700px){
+  body{padding:16px 10px;}
+  .report-header{padding:18px 16px;}
+  .report-top{flex-direction:column;gap:10px;}
+  .report-badge{align-self:flex-start;}
+  .report-title{font-size:20px;}
+  .report-subtitle{font-size:11px;}
+  .report-sponsor{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;}
+  .sponsor-name{font-size:15px;}
+  .report-id{font-size:10px;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .metric-value{font-size:22px;}
+  .metric-label{font-size:10px;}
+  .section{padding:16px 14px;}
+  .section-title{font-size:15px;margin-bottom:12px;}
+  .highlight-grid{grid-template-columns:1fr;gap:10px;}
+  .highlight-value{font-size:28px;}
+  .alcance-hero{font-size:36px;}
+  .highlight-desc{font-size:10px;}
+  .stats-row{grid-template-columns:1fr;gap:8px;}
+  .stat-value{font-size:20px;}
+  .chart-section{flex-direction:column;text-align:center;gap:20px;}
+  .pie-container{width:150px;height:150px;margin:0 auto;}
+  .pie-container img{width:100%;height:100%;display:block;}
+  .pie-center-val{font-size:20px;}
+  .pie-center-val2{font-size:14px;}
+  .chart-legend{width:100%;}
+  .legend-item{gap:10px;justify-content:center;text-align:left;}
+  .legend-title{font-size:12px;}
+  .legend-desc{font-size:10px;}
+  .progress-section{padding:12px;}
+  .funnel{gap:10px;height:180px;padding-top:10px;}
+  .funnel-bar{width:80px;}
+  .funnel-value{font-size:18px;margin-bottom:6px;}
+  .funnel-label{font-size:10px;margin-top:6px;}
+  .funnel-rates{grid-template-columns:1fr;gap:8px;}
+  .funnel-rate-val{font-size:18px;}
+  .analysis-grid{grid-template-columns:1fr;gap:10px;}
+  .analysis-card{padding:14px;}
+  .value-box{padding:16px;}
+  .value-title{font-size:15px;}
+  .value-item{gap:10px;}
+  .value-text{font-size:11px;}
+  .survey-question{padding:14px;}
+  .survey-bar-row{gap:6px;}
+  .survey-bar-label{width:110px;font-size:10px;}
+  .survey-bar-track{height:18px;}
+  .survey-bar-pct{font-size:11px;width:36px;}
+  .survey-bar-num{font-size:9px;width:24px;}
+  .leads-table th{padding:8px 6px;font-size:8px;}
+  .leads-table td{padding:8px 6px;font-size:10px;}
+  .cta-section{flex-direction:column;text-align:center;padding:20px 16px;}
+  .cta-text{font-size:14px;}
+}
+@media(max-width:400px){
+  .metrics-grid{grid-template-columns:1fr 1fr;gap:6px;}
+  .metric-card{padding:12px 8px;}
+  .metric-value{font-size:20px;}
+  .funnel-bar{width:70px;}
+  .funnel-value{font-size:16px;}
+  .survey-bar-label{width:90px;font-size:9px;}
+  .report-title{font-size:18px;}
+}
+</style>
+</head>
+<body>
+<div class="report">
+      
+      <!-- HEADER -->
+      <div class="report-header">
+        <div class="report-top">
+          <div class="report-logo">
+            <div class="logo-dot">FA</div>
+            <div class="logo-name">FotoArena</div>
+          </div>
+          <div class="report-badge">RELATÓRIO DE PATROCÍNIO</div>
+        </div>
+        <div class="report-event"><span id="r-evento">TORNEIO AREIA DE OURO BEACH TENNIS</span> · <span id="r-modalidade">BEACH TENNIS</span></div>
+        <h1 class="report-title">Resumo de Resultados<br>e Valor para Patrocinadores</h1>
+        <p class="report-subtitle">Dados reais de engajamento, alcance e geração de leads · <span id="r-data">08 de Abril de 2025</span></p>
+        <div class="report-sponsor">
+          <div>
+            <div class="sponsor-label">Patrocinador deste evento</div>
+            <div class="sponsor-name" id="r-patrocinador">SunVibe Moda Praia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE -->
+      <div class="section">
+        <div class="section-title-label">PERFORMANCE DO EVENTO</div>
+        <h2 class="section-title">O que os números dizem sobre seu público</h2>
+
+        <div class="metrics-grid" style="margin-bottom:20px;grid-template-columns:repeat(3,1fr);">
+          <div class="metric-card">
+            <div class="metric-value" id="r-acessos">88</div>
+            <div class="metric-label">Acessos</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="r-comlogo">25</div>
+            <div class="metric-label">Fotos vendidas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" id="r-alcance">25K</div>
+            <div class="metric-label">Alcance est.</div>
+          </div>
+        </div>
+        
+        <div class="highlight-card" style="margin-bottom:20px;display:flex;gap:24px;align-items:stretch;">
+            <div style="flex:1;">
+              <div class="highlight-label">CONVERSÃO DE VISITAS EM VENDAS</div>
+              <div class="highlight-value" id="r-conversao">28.4%</div>
+              <div class="highlight-desc">1 em cada <span id="r-conv-ratio">4</span> visitantes comprou uma foto, demonstrando interesse real no evento</div>
+              <div class="highlight-badge">ENGAJAMENTO REAL</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,.06);flex-shrink:0;"></div>
+            <div style="display:flex;gap:14px;align-items:flex-end;padding-bottom:12px;padding-top:20px;flex-shrink:0;">
+              <div style="text-align:center;">
+                <div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;" id="r-funnel-acessos">88</div>
+                <div id="funnel-bar-1" style="width:44px;height:64px;border-radius:5px 5px 0 0;background:#3a7ca5;"></div>
+                <div style="font-size:9px;color:var(--muted);margin-top:6px;">Acessos</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--lime);margin-bottom:8px;" id="r-funnel-vendas">25</div>
+                <div id="funnel-bar-2" style="width: 44px; height: 18.181818px; border-radius: 5px 5px 0px 0px; background: rgb(200, 242, 48);"></div>
+                <div style="font-size:9px;color:var(--muted);margin-top:6px;">Vendas</div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- ALCANCE DO EVENTO -->
+      <div class="section">
+        <div class="section-title-label">ALCANCE DO EVENTO</div>
+        <h2 class="section-title">O potencial de visibilidade gerado pelas fotos compartilhadas nas redes sociais</h2>
+        
+        <div class="highlight-card" style="text-align:center;padding:32px;">
+          <div class="highlight-value alcance-hero" id="r-alcance2">25K</div>
+          <div style="font-size:16px;color:#fff;margin-bottom:12px;">Estimativa de visualizações orgânicas geradas pelos participantes deste evento</div>
+          <div class="highlight-desc" style="max-width:600px;margin:0 auto;">
+            Com base nas <span id="r-comlogo3">25</span> fotos adquiridas e uma média estimada de <span id="r-seguidores">1.000</span> seguidores por participante, o alcance potencial deste evento nas redes sociais é de aproximadamente <strong id="r-alcance3">25K pessoas</strong>. Patrocinadores e parceiros associados ao evento se beneficiam dessa exposição orgânica.
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:16px;">Valor estimado baseado em comportamento médio de compartilhamento em redes sociais.</div>
+        </div>
+      </div>
+
+      <!-- QUALIDADE DO PÚBLICO -->
+      <div class="section">
+        <div class="section-title-label">QUALIDADE DO PÚBLICO</div>
+        <h2 class="section-title">Quem estava no evento e por que isso importa</h2>
+        
+        <div class="chart-section">
+          <div class="pie-container">
+            <img src="data:image/png;base64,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" width="200" height="200" style="display:block;">
+            <div class="pie-center">
+              <div class="pie-center-val" id="r-pct-atletas">33%</div>
+              <div class="pie-center-val2" id="r-pct-espectadores">67%</div>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-dot lime"></div>
+              <div>
+                <div class="legend-title"><span id="r-pct-atletas2">33%</span> Atletas (<span id="r-num-atletas">1</span> pessoas)</div>
+                <div class="legend-desc">Público ativo que gasta com equipamento, nutrição e acessórios. Alta receptividade a marcas do segmento.</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot gray"></div>
+              <div>
+                <div class="legend-title"><span id="r-pct-espectadores2">67%</span> Espectadores (<span id="r-num-espectadores">2</span> pessoas)</div>
+                <div class="legend-desc">Acompanhantes, familiares e potenciais atletas abertos a marcas de lifestyle e experiências.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-section" style="margin-top:24px;">
+          <div class="progress-header">
+            <div class="progress-title"><span class="dot"></span> Leads capturados</div>
+            <div class="progress-value" id="r-leads">3</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-leads" style="width: 100%;"></div>
+          </div>
+          <div class="progress-footer">
+            <span><span id="r-leads-pct">100%</span> do público total virou lead</span>
+            <span>de <span id="r-total-presentes">3</span> presentes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANÁLISE ESTRATÉGICA -->
+      <div class="section">
+        <div class="section-title-label">ANÁLISE ESTRATÉGICA</div>
+        <h2 class="section-title">Por que patrocinadores deveriam querer estar aqui</h2>
+        
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <div class="analysis-icon">🎯</div>
+            <div class="analysis-title">Público de alta qualificação</div>
+            <div class="analysis-desc"><span id="r-pct-atletas3">33%</span> dos presentes são atletas ativos que gastam com o esporte regularmente. Não é audiência genérica.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-icon">📱</div>
+            <div class="analysis-title">Marca presente na experiência</div>
+            <div class="analysis-desc">O logo do patrocinador aparece na galeria oficial do evento. Quando o atleta compartilha, a marca ganha visibilidade orgânica e autêntica.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-icon">📋</div>
+            <div class="analysis-title">Leads reais, não impressões</div>
+            <div class="analysis-desc">A arena entrega nome, e-mail e cidade de quem participou. Dado de primeira mão capturado com consentimento.</div>
+          </div>
+          <div class="analysis-card">
+            <div class="analysis-icon">📊</div>
+            <div class="analysis-title">Resultado comprovado por evento</div>
+            <div class="analysis-desc">Cada competição gera métricas próprias. O patrocinador recebe dados reais do evento que financiou, não estimativas genéricas de mercado.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESQUISA DO EVENTO - DINÂMICO -->
+      <div class="section" id="survey-section" style="display: block;">
+        <div class="section-title-label">PESQUISA DO EVENTO</div>
+        <h2 class="section-title">O que os participantes revelaram sobre seus hábitos</h2>
+        <div id="survey-charts">
+      <div class="survey-question">
+        <div class="survey-q-title">Há quanto tempo você pratica Beach Tennis?</div>
+        <div class="survey-q-count">1 respostas</div>
+        
+        <div class="survey-bar-row">
+          <div class="survey-bar-label">Menos de 6 meses</div>
+          <div class="survey-bar-track">
+            <div class="survey-bar-fill warm1" style="width:100%"></div>
+          </div>
+          <div class="survey-bar-pct">100%</div>
+          <div class="survey-bar-num">(1)</div>
+        </div>
+      
+      </div>
+    
+      <div class="survey-question">
+        <div class="survey-q-title">Qual produto esportivo você mais consome?</div>
+        <div class="survey-q-count">2 respostas</div>
+        
+        <div class="survey-bar-row">
+          <div class="survey-bar-label">Suplementos e nutrição</div>
+          <div class="survey-bar-track">
+            <div class="survey-bar-fill warm1" style="width:50%"></div>
+          </div>
+          <div class="survey-bar-pct">50%</div>
+          <div class="survey-bar-num">(1)</div>
+        </div>
+      
+        <div class="survey-bar-row">
+          <div class="survey-bar-label">Acessórios e bolsas</div>
+          <div class="survey-bar-track">
+            <div class="survey-bar-fill warm2" style="width:50%"></div>
+          </div>
+          <div class="survey-bar-pct">50%</div>
+          <div class="survey-bar-num">(1)</div>
+        </div>
+      
+      </div>
+    </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:16px;">Dados coletados com consentimento durante o evento · Respostas de múltipla escolha</div>
+      </div>
+
+      <!-- PROPOSTA DE VALOR -->
+      <div class="section">
+        <div class="section-title-label">PROPOSTA DE VALOR</div>
+        <h2 class="section-title">O que a arena entrega ao patrocinador deste evento</h2>
+        
+        <div class="value-box">
+          <div class="value-title">Um pacote de exposição com dados comprovados</div>
+          <div class="value-subtitle">Não é visibilidade genérica. É resultado mensurável neste evento, com este público.</div>
+          
+          <div class="value-item">
+            <div class="value-check">✓</div>
+            <div class="value-text"><strong>Presença na galeria oficial do evento</strong> com a marca do patrocinador associada à cobertura fotográfica vista por todos os <span id="r-comlogo4">88</span> participantes que acessaram</div>
+          </div>
+          <div class="value-item">
+            <div class="value-check">✓</div>
+            <div class="value-text"><strong><span id="r-leads2">3</span> leads qualificados</strong> com nome, e-mail e cidade de cada participante que engajou, entregues ao final desta competição</div>
+          </div>
+          <div class="value-item">
+            <div class="value-check">✓</div>
+            <div class="value-text"><strong>Este relatório com dados reais</strong> comprovando o investimento com acessos, vendas, perfil do público e alcance estimado</div>
+          </div>
+          <div class="value-item">
+            <div class="value-check">✓</div>
+            <div class="value-text"><strong>Alcance orgânico estimado de <span id="r-alcance4">25K</span></strong> gerado pelos compartilhamentos dos participantes nas redes sociais, beneficiando parceiros e patrocinadores associados ao evento</div>
+          </div>
+          <div class="value-item">
+            <div class="value-check">✓</div>
+            <div class="value-text"><strong>Pesquisa de perfil e hábitos</strong> com dados reais sobre o público do evento, o que consomem, há quanto tempo praticam e com que frequência competem</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABELA DE LEADS -->
+      <div class="section">
+        <div class="section-title-label">BASE DE LEADS</div>
+        <h2 class="section-title">Participantes capturados neste evento</h2>
+        
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Cidade</th>
+              <th>Perfil</th>
+            </tr>
+          </thead>
+          <tbody id="leads-table-body">
+      <tr>
+        <td>Mpereira689</td>
+        <td>mpereira689@gmail.com</td>
+        <td>Itajaí</td>
+        <td><span class="badge-perfil badge-atleta">Atleta</span></td>
+      </tr>
+    
+      <tr>
+        <td>Estudiorec11</td>
+        <td>estudiorec11@gmail.com</td>
+        <td>Navegantes</td>
+        <td><span class="badge-perfil badge-espectador">Espectador</span></td>
+      </tr>
+    
+      <tr>
+        <td>Deboracaroline</td>
+        <td>deboracaroline@gmail.com</td>
+        <td>Balneario Camboriú</td>
+        <td><span class="badge-perfil badge-espectador">Espectador</span></td>
+      </tr>
+    </tbody>
+        </table>
+        <div class="leads-footer">Dados capturados com consentimento · <span id="r-relatorio-id2">RPT-2026-0408</span></div>
+      </div>
+
+      <!-- CTA FINAL -->
+      <div class="cta-section" id="cta-section">
+        <div class="cta-text" id="r-cta-text">Quer ver esse modelo funcionando na sua arena?</div>
+        <a class="cta-btn" id="r-cta-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfGgAeQhttdCDJiarMgKtbyGSNXsR0tkIsVWMk3l8Vs0TavXQ/viewform?usp=header" target="_blank">Quero testar</a>
+      </div>
+
+    </div>
+</body>
+</html>
